@@ -1,0 +1,58 @@
+# LeanParallelAlgorithms
+
+Why sequential work can be cut into pieces and done at the same time, in Lean 4 and Mathlib.
+All results are known mathematics or elementary consequences of it.
+
+The common idea is to turn data into maps. Reading a text from left to right composes one map
+per symbol, composition is associative, and so the text may be cut anywhere. This is how
+[pleasant](https://github.com/friendlymatthew/pleasant) finds strings in JSON and
+[gpucc](https://github.com/kklemon/gpucc) finds comments in C on a GPU; both are the occasion for
+this library.
+
+## What is proved
+
+| Topic | Result | Name |
+|---|---|---|
+| Scan in chunks | Reduce each chunk, scan the reductions, start each chunk with its entry | `exclScan_flatten` |
+| Scan along a tree | Every bracketing gives the same reduction and the same scan | `Tree.value_eq`, `Tree.scan_eq` |
+| Rounds | `⌈log₂ n⌉` rounds are enough and necessary for a tree | `Tree.exists_tree`, `Tree.length_le` |
+| When it is possible | A function computable from the left and from the right can be combined from two parts (third homomorphism theorem) | `combine_of_folds` |
+| Automata | The state before each symbol, and at the start of each chunk, is a scan of maps | `getElem_states`, `getElem_entry` |
+| Repeated symbols | A run that acts by one idempotent map acts like one symbol | `foldl_of_idempotent` |
+| Every monoid is a monoid of maps | Cayley | `cayley` |
+| Maps in a machine word | Composition computed on packed tables, with shifts and masks | `packComp_pack`, `digit_eq_shift`, `or_shift` |
+| Brackets | Pairs "closing, opening" are maps of the stack height | `Unmatched.act_mul`, `Unmatched.act_injective` |
+| Balanced words | The product is `1` exactly for Dyck words | `prod_eq_one_iff` |
+| Nearest earlier match | Going up and down through block summaries finds exactly the nearest match, if the test turns products into "or" | `search_eq_some_iff`, `search_eq_none_iff` |
+| Compaction | A kept element goes to the number of kept ones before it | `getElem_filter`, `offsets_eq` |
+| Radix sort | It sorts and is stable | `pairwise_radix`, `radix_perm` |
+| Partners of brackets | After a stable sort by depth, partners are neighbours, and only they | `adjacent_iff_partner` |
+| Partners in broken input | Even if the word is not balanced, no false partners | `partner_of_sortKey` |
+| Parents | The nearest earlier position of smaller depth is the enclosing bracket | `isPrev_iff_parent` |
+
+`Examples.lean` has the two automata. Of the 27 maps of the three states for JSON strings exactly
+17 occur (`quoteMap_mem`, `quoteMap_card`). It also shows that `adjacent_iff_partner` fails for
+words in which a depth is negative (`outer_partner_lost`).
+
+## What is not claimed
+
+- Nothing is proved about the programs named above, only about the mathematics they use. The
+  automata in the examples are written down by hand.
+- Numbers are exact. Addition of floating-point numbers is not associative, so its scans depend
+  on the bracketing.
+- Time is counted in rounds of independent products. Memory, communication and the number of
+  processors are left out.
+- Brackets are of one kind. With several kinds the partners by depth still have to be compared.
+- The search reads block summaries of a sequence without end; a finite one is continued
+  arbitrarily. That it reads only blocks before the position is not stated as a theorem.
+
+## Build
+
+```
+lake exe cache get
+lake build
+scripts/audit.sh
+```
+
+`lake build` also checks that no theorem uses axioms beyond the usual three of Lean; the script
+looks for unfinished proofs in the source.
