@@ -29,6 +29,9 @@ this library.
 | Partners of brackets | After a stable sort by depth, partners are neighbours, and only they | `adjacent_iff_partner` |
 | Partners in broken input | Even if the word is not balanced, no false partners | `partner_of_sortKey` |
 | Parents | The nearest earlier position of smaller depth is the enclosing bracket | `isPrev_iff_parent` |
+| Amdahl's law | However the divisible work is distributed, the speedup is at most `1 / (s + (1 - s) / N)`, which stays below its limit `1 / s` | `speedup_le_amdahl`, `amdahl_lt_limit`, `tendsto_amdahl` |
+| Gustafson's law | If the problem grows with the processors, the speedup is `s + (1 - s) N`, without bound | `gustafson_eq`, `tendsto_gustafson` |
+| How they fit together | The same law with `s` measured in different runs; for one fixed `s`, the two ends of a family | `gustafson_eq_amdahl`, `scaled_one`, `scaled_self`, `scaled_mono` |
 
 `Examples.lean` has the two automata. Of the 27 maps of the three states for JSON strings exactly
 17 occur (`quoteMap_mem`, `quoteMap_card`). It also shows that `adjacent_iff_partner` fails for
@@ -42,6 +45,8 @@ words in which a depth is negative (`outer_partner_lost`).
   on the bracketing.
 - Time is counted in rounds of independent products. Memory, communication and the number of
   processors are left out.
+- The laws of Amdahl and Gustafson are about a program with one serial and one perfectly divisible
+  part. Costs of communication are left out, and so are effects such as larger caches.
 - Brackets are of one kind. With several kinds the partners by depth still have to be compared.
 - The search reads block summaries of a sequence without end; a finite one is continued
   arbitrarily. That it reads only blocks before the position is not stated as a theorem.

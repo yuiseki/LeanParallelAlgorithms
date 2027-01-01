@@ -117,4 +117,11 @@ theorem outer_partner_lost :
 theorem min_law (x a b : ℕ) : decide (min a b < x) = (decide (a < x) || decide (b < x)) := by
   simp [min_lt_iff]
 
+/-! ### Speedups -/
+
+/-- A serial part of 5 % and 100 processors: Amdahl gives less than 17 (and never 20, whatever
+the number of processors), Gustafson 95.05. -/
+theorem five_percent : 16.8 < amdahl 0.05 100 ∧ amdahl 0.05 100 < 16.9 ∧
+    gustafson 0.05 100 = 95.05 := by norm_num [amdahl, gustafson]
+
 end ParallelAlgorithms.Examples

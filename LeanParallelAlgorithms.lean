@@ -5,3 +5,4 @@ import LeanParallelAlgorithms.Brackets
 import LeanParallelAlgorithms.FindPrevious
 import LeanParallelAlgorithms.Radix
 import LeanParallelAlgorithms.Partners
+import LeanParallelAlgorithms.Speedup
