@@ -108,6 +108,34 @@ theorem le_amdahl_iff {s N S : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hN : 0 < N) (
   have : S * (s + (1 - s) / N) = s * S + (1 - s) * S / N := by ring
   rw [this, ← le_sub_iff_add_le', div_le_iff₀ hN, mul_comm N]
 
+/-! ### Replacing one stage -/
+
+/-- The speedup of the whole if a stage that takes the fraction `f` of the time is made `k`
+times as fast (slower, if `k < 1`). -/
+noncomputable def stage (f k : ℝ) : ℝ := 1 / ((1 - f) + f / k)
+
+/-- It is Amdahl's formula with `1 - f` as the serial part. -/
+theorem stage_eq_amdahl (f k : ℝ) : stage f k = amdahl (1 - f) k := by
+  rw [stage, amdahl, sub_sub_cancel]
+
+/-- However fast the stage becomes, the whole stays below `1 / (1 - f)`. -/
+theorem stage_lt {f k : ℝ} (h0 : 0 < f) (h1 : f < 1) (hk : 0 < k) : stage f k < 1 / (1 - f) := by
+  rw [stage_eq_amdahl]; exact amdahl_lt_limit (by linarith) (by linarith) hk
+
+/-- The whole gains if and only if the stage itself becomes faster, all costs included. -/
+theorem one_lt_stage_iff {f k : ℝ} (h0 : 0 < f) (h1 : f < 1) (hk : 0 < k) :
+    1 < stage f k ↔ 1 < k := by
+  have hd : 0 < 1 - f + f / k := by have := div_pos h0 hk; linarith
+  rw [stage, lt_div_iff₀ hd, one_mul]
+  constructor
+  · intro h
+    have : f / k < f := by linarith
+    rw [div_lt_iff₀ hk] at this
+    nlinarith
+  · intro h
+    have : f / k < f := by rw [div_lt_iff₀ hk]; nlinarith
+    linarith
+
 /-! ### Gustafson: no bound if the problem grows -/
 
 /-- The usual form: every further processor adds `1 - s`. -/

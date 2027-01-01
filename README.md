@@ -25,11 +25,14 @@ this library.
 | Balanced words | The product is `1` exactly for Dyck words | `prod_eq_one_iff` |
 | Nearest earlier match | Going up and down through block summaries finds exactly the nearest match, if the test turns products into "or" | `search_eq_some_iff`, `search_eq_none_iff` |
 | Compaction | A kept element goes to the number of kept ones before it | `getElem_filter`, `offsets_eq` |
+| Outputs of different sizes | Each element writes at the number of outputs before it | `getElem_flatMap` |
+| Removing repetitions | Empty places and repetitions removed, every place deciding for itself | `flagged_eq_destutter` |
 | Radix sort | It sorts and is stable | `pairwise_radix`, `radix_perm` |
 | Partners of brackets | After a stable sort by depth, partners are neighbours, and only they | `adjacent_iff_partner` |
 | Partners in broken input | Even if the word is not balanced, no false partners | `partner_of_sortKey` |
 | Parents | The nearest earlier position of smaller depth is the enclosing bracket | `isPrev_iff_parent` |
 | Amdahl's law | However the divisible work is distributed, the speedup is at most `1 / (s + (1 - s) / N)`, which stays below its limit `1 / s` | `speedup_le_amdahl`, `amdahl_lt_limit`, `tendsto_amdahl` |
+| Replacing one stage | A stage with the fraction `f` of the time gives less than `1 / (1 - f)`, and a gain only if it becomes faster itself | `stage_lt`, `one_lt_stage_iff` |
 | Gustafson's law | If the problem grows with the processors, the speedup is `s + (1 - s) N`, without bound | `gustafson_eq`, `tendsto_gustafson` |
 | How they fit together | The same law with `s` measured in different runs; for one fixed `s`, the two ends of a family | `gustafson_eq_amdahl`, `scaled_one`, `scaled_self`, `scaled_mono` |
 

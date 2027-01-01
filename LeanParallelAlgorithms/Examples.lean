@@ -124,4 +124,10 @@ the number of processors), Gustafson 95.05. -/
 theorem five_percent : 16.8 < amdahl 0.05 100 ∧ amdahl 0.05 100 < 16.9 ∧
     gustafson 0.05 100 = 95.05 := by norm_num [amdahl, gustafson]
 
+/-- A stage with 9.15 % of the time: the whole gains less than 10.1 %, however fast the stage
+becomes, and loses more than 4 % if the stage runs at 0.64 times its speed. -/
+theorem nine_percent : (∀ k : ℝ, 0 < k → stage 0.0915 k < 1.101) ∧ stage 0.0915 0.64 < 0.96 :=
+  ⟨fun _ hk => (stage_lt (by norm_num) (by norm_num) hk).trans (by norm_num),
+    by norm_num [stage]⟩
+
 end ParallelAlgorithms.Examples
