@@ -31,6 +31,13 @@ this library.
 | Partners of brackets | After a stable sort by depth, partners are neighbours, and only they | `adjacent_iff_partner` |
 | Partners in broken input | Even if the word is not balanced, no false partners | `partner_of_sortKey` |
 | Parents | The nearest earlier position of smaller depth is the enclosing bracket | `isPrev_iff_parent` |
+| Numbering values | The table "each new value gets the next number" combines from parts, associatively; each place decides for itself whether it is a first one, and a scan gives numbers and offsets | `firstSeen_append`, `join_assoc`, `firstSeen_flatten`, `idxOf_firstSeen`, `offset_eq` |
+| Numbers do not matter | References through any numbering, even with several numbers for a value, give the same table in the end | `firstSeen_lookup` |
+| Grouping by key | A list sorted by key is known from its parts; a stable sort can be done in buckets | `eq_of_parts`, `sort_eq_flatMap` |
+| Tile pipeline | Cut, group by tile, make, sort: the archive does not depend on blocks, buckets or the order in which tiles are finished | `archive_of_buckets`, `flatMap_sortBy_number` |
+| Records of different sizes | A file cut between records decodes in parts; sizes alone tell where records begin | `decode_flatten`, `starts_eq` |
+| Growing and shrinking areas | Growing respects unions; shrinking does so for closed parts that do not meet, if the shape is connected, and not otherwise | `grow_iUnion`, `shrink_iUnion`, `shrink_union_ne` |
+| Independent jobs | No schedule beats the average load, the longest job or the work of one busy worker; taking the next job when free is at most `1 - 1/N` of the longest job worse than the average (Graham) | `average_le`, `job_le`, `chain_le`, `greedy_le` |
 | Amdahl's law | However the divisible work is distributed, the speedup is at most `1 / (s + (1 - s) / N)`, which stays below its limit `1 / s` | `speedup_le_amdahl`, `amdahl_lt_limit`, `tendsto_amdahl` |
 | Replacing one stage | A stage with the fraction `f` of the time gives less than `1 / (1 - f)`, and a gain only if it becomes faster itself | `stage_lt`, `one_lt_stage_iff` |
 | Gustafson's law | If the problem grows with the processors, the speedup is `s + (1 - s) N`, without bound | `gustafson_eq`, `tendsto_gustafson` |
@@ -39,6 +46,8 @@ this library.
 `Examples.lean` has the two automata. Of the 27 maps of the three states for JSON strings exactly
 17 occur (`quoteMap_mem`, `quoteMap_card`). It also shows that `adjacent_iff_partner` fails for
 words in which a depth is negative (`outer_partner_lost`).
+
+[docs/tile-pipeline.md](docs/tile-pipeline.md) describes a generator of map tiles in these terms.
 
 ## What is not claimed
 

@@ -7,3 +7,9 @@ import LeanParallelAlgorithms.Radix
 import LeanParallelAlgorithms.Partners
 import LeanParallelAlgorithms.Speedup
 import LeanParallelAlgorithms.Expand
+import LeanParallelAlgorithms.FirstSeen
+import LeanParallelAlgorithms.Group
+import LeanParallelAlgorithms.TilePipeline
+import LeanParallelAlgorithms.Schedule
+import LeanParallelAlgorithms.Buffer
+import LeanParallelAlgorithms.Records

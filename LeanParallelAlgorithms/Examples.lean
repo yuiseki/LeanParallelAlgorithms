@@ -130,4 +130,18 @@ theorem nine_percent : (∀ k : ℝ, 0 < k → stage 0.0915 k < 1.101) ∧ stage
   ⟨fun _ hk => (stage_lt (by norm_num) (by norm_num) hk).trans (by norm_num),
     by norm_num [stage]⟩
 
+/-! ### Numbers of a bucket -/
+
+/-- Tile `0` has the value `b`, tile `1` has `a` and then `b`.  In a table for both tiles `b`
+comes before `a`, in a table for tile `1` alone after it.  So an order by number inside a tile
+depends on which tiles share the table. -/
+theorem number_order_depends :
+    let l := [(0, 'b'), (1, 'a'), (1, 'b')]
+    firstSeen (l.map Prod.snd) = ['b', 'a'] ∧
+      firstSeen ((part Prod.fst 1 l).map Prod.snd) = ['a', 'b'] := by decide
+
+/-- Four workers, a job of length 4 and four of length 1: whoever is free takes the next job.
+The bound allows 5 and the longest job alone needs 4. -/
+theorem longest_job : (4 + 4 * 1) / 4 + (1 - 1 / 4) * 4 = (5 : ℝ) := by norm_num
+
 end ParallelAlgorithms.Examples
